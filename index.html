@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TryOn Br - Provador Pro</title>
+    <style>
+        :root { --box-height: 400px; --primary: #28a745; }
+        body { font-family: sans-serif; background: #f4f4f4; padding: 20px; }
+        .container { max-width: 1200px; margin: 0 auto; background: white; padding: 20px; border-radius: 8px; }
+        .main-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+        .column { background: #fafafa; padding: 15px; border-radius: 8px; border: 1px solid #ddd; }
+        .preview-box-container { width: 100%; height: var(--box-height); background: #eee; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .preview-img { max-width: 100%; max-height: 100%; display: none; }
+        .measurements-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+        input, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        .feedback-area { margin-top: 20px; padding-top: 10px; border-top: 1px solid #ccc; display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TryOn Br - Provador Virtual Pro</h1>
+        <div class="main-grid">
+            <div class="column">
+                <h2>1. Pessoa</h2>
+                <input type="file" id="modelImage">
+                <div class="preview-box-container"><img id="modelPreview" class="preview-img"></div>
+                <textarea id="validationFeedback" readonly placeholder="Análise da IA..."></textarea>
+                <div class="measurements-grid">
+                    <input type="text" id="mH" placeholder="Altura"> <input type="text" id="mB" placeholder="Busto">
+                    <input type="text" id="mW" placeholder="Cintura"> <input type="text" id="mQ" placeholder="Quadril">
+                </div>
+            </div>
+            <div class="column">
+                <h2>2. Roupa</h2>
+                <input type="file" id="dressImage">
+                <div class="preview-box-container"><img id="dressPreview" class="preview-img"></div>
+                <div class="measurements-grid">
+                    <input type="text" id="dL" placeholder="Comprimento"> <input type="text" id="dB" placeholder="Busto Peça">
+                    <input type="text" id="dW" placeholder="Cintura Peça"> <input type="text" id="dQ" placeholder="Quadril Peça">
+                </div>
+                <textarea id="userPrompt" placeholder="Instruções extras..."></textarea>
+                <button id="tryOnBtn">GERAR PROVA</button>
+            </div>
+            <div class="column">
+                <h2>3. Resultado</h2>
+                <div class="preview-box-container" id="resultPreviewBox">
+                    <img id="resultImage" class="preview-img">
+                    <span id="placeholder">O resultado aparecerá aqui</span>
+                </div>
+                <div id="loading" style="display:none; text-align:center;">Processando IA...</div>
+                <div id="feedbackArea" class="feedback-area">
+                    <textarea id="feedbackText" placeholder="O que achou do resultado?"></textarea>
+                    <button id="sendFeedbackBtn" style="background:#007bff;">ENVIAR FEEDBACK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
