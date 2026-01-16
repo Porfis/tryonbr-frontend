@@ -49,11 +49,11 @@ document.addEventListener('DOMContentLoaded', () => {
         fd.append('dressImage', document.getElementById('dressImage').files[0]);
         fd.append('prompt', document.getElementById('userPrompt').value);
 
-        const measures = {
-            model: { h: document.getElementById('mH').value, b: document.getElementById('mB').value, w: document.getElementById('mW').value, q: document.getElementById('mQ').value },
-            dress: { l: document.getElementById('dL').value, b: document.getElementById('dB').value, w: document.getElementById('dW').value, q: document.getElementById('dQ').value }
-        };
-        fd.append('measurements', JSON.stringify(measures));
+        // const measures = {
+        //     model: { h: document.getElementById('mH').value, b: document.getElementById('mB').value, w: document.getElementById('mW').value, q: document.getElementById('mQ').value },
+        //     dress: { l: document.getElementById('dL').value, b: document.getElementById('dB').value, w: document.getElementById('dW').value, q: document.getElementById('dQ').value }
+        // };
+        // fd.append('measurements', JSON.stringify(measures));
 
         btn.innerText = "Processando...";
         document.getElementById('loading').style.display = 'block';
@@ -72,7 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 img.style.display = 'block';
                 document.getElementById('placeholder').style.display = 'none';
                 document.getElementById('feedbackArea').style.display = 'block';
-                lastContext = { prompt: data.fullPrompt, measures, imageUrl: img.src };
+                // lastContext = { prompt: data.fullPrompt, measures, imageUrl: img.src };
+                lastContext = { prompt: data.fullPrompt, imageUrl: img.src };
             }
             btn.innerText = "GERAR PROVA";
             document.getElementById('loading').style.display = 'none';
