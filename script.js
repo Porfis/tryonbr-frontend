@@ -81,6 +81,7 @@ tryOnBtn.addEventListener('click', async () => {
     formData.append('dressImage', dressInput.files[0]);
     formData.append('measurements', JSON.stringify(measurements));
     formData.append('prompt', document.getElementById('userPrompt').value);
+    formData.append('altPrompt', document.getElementById('altPrompt').value);    
 
     // Interface de carregamento
     tryOnBtn.disabled = true;
