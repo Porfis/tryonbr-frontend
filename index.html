@@ -13,7 +13,7 @@
         .preview-box-container { width: 100%; height: var(--box-height); background: #eee; border: 2px dashed #ccc; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
         .preview-img { max-width: 100%; max-height: 100%; display: none; }
         .measurements-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-        input, textarea { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
+        input, textarea, select { width: 100%; padding: 8px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; }
         button { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; margin-top: 10px; }
         .feedback-area { margin-top: 20px; padding-top: 10px; border-top: 1px solid #ccc; display: none; }
     </style>
@@ -40,6 +40,11 @@
                     <input type="text" id="dL" placeholder="Comprimento"> <input type="text" id="dB" placeholder="Busto Peça">
                     <input type="text" id="dW" placeholder="Cintura Peça"> <input type="text" id="dQ" placeholder="Quadril Peça">
                 </div>
+                <select id="bodyParts" name ="bodyParts" placeholder="Parte(s) do corpo">
+                    <option value="upper">Superior</option>
+                    <option value="lower">Inferior</option>
+                    <option value="full">Total</option>
+                </select>
                 <textarea id="userPrompt" placeholder="Instruções extras..."></textarea>
                 <textarea id="altPrompt" placeholder="Prompt Alternativo..."></textarea>
                 <button id="tryOnBtn">GERAR PROVA</button>
