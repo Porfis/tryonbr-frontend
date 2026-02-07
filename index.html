@@ -31,6 +31,7 @@
                     <input type="text" id="mH" placeholder="Altura"> <input type="text" id="mB" placeholder="Busto">
                     <input type="text" id="mW" placeholder="Cintura"> <input type="text" id="mQ" placeholder="Quadril">
                 </div>
+                <textarea id="altPrompt" placeholder="Prompt Alternativo..."></textarea>
             </div>
             <div class="column">
                 <h2>2. Roupa</h2>
@@ -45,8 +46,11 @@
                     <option value="lower">Inferior</option>
                     <option value="full">Total</option>
                 </select>
-                <textarea id="userPrompt" placeholder="Instruções extras..."></textarea>
-                <textarea id="altPrompt" placeholder="Prompt Alternativo..."></textarea>
+                <select id="swimwear" name ="swimwear" placeholder="Biquini, Sunga ou lingerie?">
+                    <option value="yes">Sim</option>
+                    <option value="no">Não</option>                    
+                </select>                
+                <textarea id="userPrompt" placeholder="Instruções extras..."></textarea>                
                 <button id="tryOnBtn">GERAR PROVA</button>
             </div>
             <div class="column">

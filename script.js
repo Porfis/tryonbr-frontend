@@ -84,6 +84,7 @@ tryOnBtn.addEventListener('click', async () => {
     formData.append('altPrompt', document.getElementById('altPrompt').value);    
     formData.append('bodyParts', document.getElementById('bodyParts').value);    
     formData.append('priority', document.getElementById('priority').value);
+    formData.append('swimwear', document.getElementById('swimwear').value);
 
     // Interface de carregamento
     tryOnBtn.disabled = true;
