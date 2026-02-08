@@ -1,41 +1,36 @@
-// --- CONFIGURAÇÃO ---
-const API_URL = 'http://localhost:3000';
+const API_URL = 'http://localhost:3000'; // Verifique se seu server roda na 3000
 
-// --- ELEMENTOS DA INTERFACE ---
+// Elementos
 const modelInput = document.getElementById('modelImage');
 const dressInput = document.getElementById('dressImage');
 const tryOnBtn = document.getElementById('tryOnBtn');
-const resultImage = document.getElementById('resultImage');
-const loading = document.getElementById('loading');
-const placeholder = document.getElementById('placeholder');
-const feedbackArea = document.getElementById('feedbackArea');
 
-// --- PREVIEW DAS IMAGENS SELECIONADAS ---
-function setupPreview(inputId, previewId) {
+// Preview e Validação Automática da Foto da Pessoa
+function setupPreview(inputId, previewId, placeholderId) {
     document.getElementById(inputId).addEventListener('change', function(e) {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();
             reader.onload = (event) => {
-                const img = document.getElementById(previewId);
-                img.src = event.target.result;
-                img.style.display = 'block';
+                document.getElementById(previewId).src = event.target.result;
+                document.getElementById(previewId).style.display = 'block';
+                document.getElementById(placeholderId).style.display = 'none';
             };
             reader.readAsDataURL(file);
             
-            // Se for a imagem da pessoa, podemos disparar a validação automática aqui
-            if (inputId === 'modelImage') validarImagemPessoa(file);
+            // Dispara validação da foto original assim que selecionada
+            if (inputId === 'modelImage') validarFotoOriginal(file);
         }
     });
 }
 
-setupPreview('modelImage', 'modelPreview');
-setupPreview('dressImage', 'dressPreview');
+setupPreview('modelImage', 'modelPreview', 'modelPlaceholder');
+setupPreview('dressImage', 'dressPreview', 'dressPlaceholder');
 
-// --- 1. VALIDAÇÃO DA IMAGEM (ROTA /validate-image) ---
-async function validarImagemPessoa(file) {
+// Validação da Foto da Pessoa (A nota 8/10 que você mencionou)
+async function validarFotoOriginal(file) {
     const feedbackField = document.getElementById('validationFeedback');
-    feedbackField.value = "Analisando qualidade da foto...";
+    feedbackField.value = "Analisando compatibilidade técnica da foto...";
 
     const formData = new FormData();
     formData.append('modelImage', file);
@@ -46,52 +41,41 @@ async function validarImagemPessoa(file) {
             body: formData
         });
         const data = await response.json();
-        feedbackField.value = `Nota: ${data.score}/10 - ${data.feedback_pt}`;
+        // Aqui é onde aparece a nota de calibragem da entrada
+        feedbackField.value = `Nota de Entrada: ${data.score}/10\nFeedback: ${data.feedback_pt}`;
     } catch (error) {
-        feedbackField.value = "Erro ao validar imagem.";
+        feedbackField.value = "Erro ao conectar com validador.";
     }
 }
 
-// --- 2. EXECUÇÃO DO TRY-ON (ROTA /try-on) ---
+// Execução do Try-On
 tryOnBtn.addEventListener('click', async () => {
-    // Verificação básica
     if (!modelInput.files[0] || !dressInput.files[0]) {
-        alert("Selecione as duas fotos antes de gerar.");
+        alert("Selecione ambas as imagens.");
         return;
     }
-
-    // Coleta todas as medidas dos inputs do seu HTML
-    const measurements = {
-        model: {
-            h: document.getElementById('mH').value, // Altura
-            b: document.getElementById('mB').value, // Busto
-            w: document.getElementById('mW').value, // Cintura
-            q: document.getElementById('mQ').value  // Quadril
-        },
-        dress: {
-            l: document.getElementById('dL').value, // Comprimento
-            b: document.getElementById('dB').value, // Busto Peça
-            w: document.getElementById('dW').value, // Cintura Peça
-            q: document.getElementById('dQ').value  // Quadril Peça
-        }
-    };
 
     const formData = new FormData();
     formData.append('modelImage', modelInput.files[0]);
     formData.append('dressImage', dressInput.files[0]);
+    
+    // Organizando as medidas para o formato esperado pelo seu server
+    const measurements = {
+        model: { h: document.getElementById('mH').value, b: document.getElementById('mB').value, w: document.getElementById('mW').value, q: document.getElementById('mQ').value },
+        dress: { l: document.getElementById('dL').value, b: document.getElementById('dB').value, w: document.getElementById('dW').value, q: document.getElementById('dQ').value }
+    };
+    
     formData.append('measurements', JSON.stringify(measurements));
-    formData.append('prompt', document.getElementById('userPrompt').value);
-    formData.append('altPrompt', document.getElementById('altPrompt').value);    
-    formData.append('bodyParts', document.getElementById('bodyParts').value);    
     formData.append('priority', document.getElementById('priority').value);
+    formData.append('bodyParts', document.getElementById('bodyParts').value);
     formData.append('swimwear', document.getElementById('swimwear').value);
+    formData.append('altPrompt', document.getElementById('altPrompt').value);
 
-    // Interface de carregamento
+    // UI Updates
     tryOnBtn.disabled = true;
-    loading.style.display = 'block';
-    placeholder.style.display = 'none';
-    // resultImage.style.display = 'none';
-    feedbackArea.style.display = 'none';
+    document.getElementById('loading').style.display = 'block';
+    document.getElementById('placeholder').style.display = 'none';
+    document.getElementById('resultImage').style.display = 'none';
 
     try {
         const response = await fetch(`${API_URL}/try-on`, {
@@ -102,40 +86,20 @@ tryOnBtn.addEventListener('click', async () => {
         const data = await response.json();
 
         if (data.imageUrl) {
-            // Sucesso: Exibe o resultado
-            resultImage.src = `${API_URL}${data.imageUrl}`;
-            resultImage.style.display = 'block';
-            loading.style.display = 'none';
-            feedbackArea.style.display = 'block';
+            const img = document.getElementById('resultImage');
+            img.src = `${API_URL}${data.imageUrl}`;
+            img.style.display = 'block';
+            
+            // Exibe a crítica da auditoria de saída apenas como log técnico
+            document.getElementById('feedbackArea').style.display = 'block';
+            document.getElementById('feedbackText').value = data.audit_report ? data.audit_report.critica : "Processado.";
         } else {
-            alert("Erro: " + (data.error || "A IA não conseguiu gerar a imagem."));
-            loading.style.display = 'none';
-            placeholder.style.display = 'block';
+            alert("Falha: " + (data.error || "A IA não gerou a imagem."));
         }
     } catch (error) {
-        console.error(error);
-        alert("Erro de conexão com o servidor.");
-        loading.style.display = 'none';
-        placeholder.style.display = 'block';
+        alert("Erro de conexão.");
     } finally {
+        document.getElementById('loading').style.display = 'none';
         tryOnBtn.disabled = false;
-    }
-});
-
-// --- 3. ENVIO DE FEEDBACK ---
-document.getElementById('sendFeedbackBtn').addEventListener('click', async () => {
-    const text = document.getElementById('feedbackText').value;
-    if (!text) return;
-
-    try {
-        await fetch(`${API_URL}/feedback`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ feedback: text, timestamp: Date.now() })
-        });
-        alert("Feedback enviado! Obrigado.");
-        document.getElementById('feedbackText').value = "";
-    } catch (e) {
-        alert("Erro ao enviar feedback.");
     }
 });
