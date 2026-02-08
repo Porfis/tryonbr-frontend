@@ -19,7 +19,8 @@ function setupPreview(inputId, previewId, placeholderId) {
             reader.readAsDataURL(file);
             
             // Dispara validação da foto original assim que selecionada
-            if (inputId === 'modelImage') validarFotoOriginal(file);
+            if (inputId === 'modelImage') validarFotoOriginal(file) 
+            else if (inputId === 'dressImage') validarFotoRoupa(file) 
         }
     });
 }
@@ -45,6 +46,28 @@ async function validarFotoOriginal(file) {
         feedbackField.value = `Nota de Entrada: ${data.score}/10\nFeedback: ${data.feedback_pt}`;
     } catch (error) {
         feedbackField.value = "Erro ao conectar com validador.";
+    }
+}
+
+async function validarFotoRoupa(file) {
+    const feedbackField = document.getElementById('dressValidationFeedback');
+    feedbackField.value = "Analisando viabilidade técnica do produto...";
+
+    const formData = new FormData();
+    formData.append('dressImage', file); // Certifique-se que o backend espera 'dressImage'
+
+    try {
+        const response = await fetch(`${API_URL}/validate-dress`, { // Nova rota
+            method: 'POST',
+            body: formData
+        });
+        const data = await response.json();
+        feedbackField.value = `Nota Peça: ${data.score}/10\nFeedback: ${data.feedback_pt}`;
+        
+        // Estilização opcional baseada na nota
+        feedbackField.style.borderColor = data.score >= 7 ? "#28a745" : "#dc3545";
+    } catch (error) {
+        feedbackField.value = "Erro ao validar produto.";
     }
 }
 

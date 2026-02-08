@@ -21,27 +21,8 @@
             margin: 0;
         }
 
-        /* Header com Logos Oficiais */
-        .header-container { 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-            max-width: 1250px;  
-            margin: 0 auto 30px auto; 
-            padding: 10px 20px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-        }
-
-        .header-logo-vizzu { height: 25px; margin-right: 15px;} /* Logo com o olho */
-        .header-logo-vretail { height: 25px; float: right; margin-left: 15px;} /* Logo descritiva */
-/*
-        .header-logo-vizzu { height: 70px; } /* Logo com o olho */
-/*      .header-logo-vretail { height: 50px; } /* Logo descritiva */
-
         .container { 
-            max-width: 1250px; 
+            max-width: 1350px; 
             margin: 0 auto; 
             background: white; 
             padding: 30px; 
@@ -50,6 +31,9 @@
         }
         
         h1 { 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
             margin-top: 0; 
             font-size: 22px; 
             color: var(--vretail-gray); 
@@ -72,18 +56,15 @@
         .main-grid { 
             display: grid; 
             grid-template-columns: 1fr 1fr 1fr 1fr; 
-            gap: 25px; 
+            gap: 20px; 
         }
 
         .column { 
             background: #ffffff; 
-            padding: 20px; 
+            padding: 15px; 
             border-radius: 10px; 
             border: 1px solid #eee; 
-            transition: transform 0.2s; 
         }
-
-        .column:hover { border-color: var(--vizzu-cyan); }
 
         .preview-box-container { 
             width: 100%; 
@@ -96,7 +77,7 @@
             position: relative; 
             overflow: hidden; 
             border-radius: 8px;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
 
         .preview-img { max-width: 100%; max-height: 100%; object-fit: contain; display: none; }
@@ -104,25 +85,33 @@
         .measurements-grid { 
             display: grid; 
             grid-template-columns: 1fr 1fr; 
-            gap: 10px; 
+            gap: 8px; 
             margin-bottom: 10px;
         }
         
         input, textarea, select { 
             width: 100%; 
-            padding: 12px; 
+            padding: 10px; 
             box-sizing: border-box; 
             border: 1px solid #ddd; 
             border-radius: 6px; 
-            font-size: 13px;
+            font-size: 12px;
             outline: none;
         }
 
-        input:focus, select:focus { border-color: var(--vizzu-cyan); }
+        textarea#validationFeedback { 
+            background: #f1f8f9; 
+            border-color: var(--vizzu-cyan); 
+            color: #007c91;
+            font-weight: 500;
+            min-height: 65px;
+            margin-bottom: 15px;
+        }
         
-        textarea { resize: vertical; min-height: 50px; }
-        
-        .label-tech { font-size: 11px; color: #888; text-transform: uppercase; margin-bottom: 5px; display: block; font-weight: bold; }
+        .label-tech { font-size: 10px; color: #888; text-transform: uppercase; margin-bottom: 4px; display: block; font-weight: bold; }
+
+        .header-logo-vizzu { height: 35px; margin-right: 15px;} 
+        .header-logo-vretail { height: 35px; }
 
         button { 
             width: 100%; 
@@ -133,44 +122,34 @@
             border-radius: 6px; 
             cursor: pointer; 
             font-weight: bold; 
-            font-size: 15px;
+            font-size: 14px;
             transition: all 0.3s;
             margin-top: 10px;
         }
-
-        button:hover { background: #333; transform: translateY(-1px); }
 
         button#tryOnBtn { 
             background: linear-gradient(135deg, var(--vizzu-cyan), #0097a7);
             box-shadow: 0 4px 15px rgba(0, 188, 212, 0.3);
         }
 
-        button#tryOnBtn:hover { 
-            background: linear-gradient(135deg, #00acc1, #00838f);
-        }
-
         #loading { font-weight: bold; color: var(--vizzu-cyan); margin-top: 15px; display: none; }
 
         .feedback-area { 
-            margin-top: 20px; 
-            padding: 15px; 
+            margin-top: 15px; 
+            padding: 12px; 
             background: #f1f8f9;
             border-radius: 8px; 
             display: none; 
         }
-        
-        #placeholder { color: #bbb; font-size: 13px; text-align: center; }
     </style>
 </head>
 <body>
 
-    <!-- <div class="header-container"> -->
-        <!-- <img src="LogoVizzu.jpg" alt="Vizzu Logo" class="header-logo-vizzu"> -->
-        <!-- <img src="LogoVRetail.jpg" alt="V.Retail Logo" class="header-logo-vretail"> -->
-    <!-- </div> -->
-
     <div class="container">
-        <h1><img src="LogoVizzu.jpg" alt="Vizzu Logo" class="header-logo-vizzu">Vizzu AI Provador Pro<img src="LogoVRetail-semMargem.jpg" alt="V.Retail Logo" class="header-logo-vretail"></h1>
+        <h1>
+            <span><img src="LogoVizzu.jpg" alt="Vizzu Logo" class="header-logo-vizzu">Vizzu AI Provador Pro</span>
+            <img src="LogoVRetail-semMargem.jpg" alt="V.Retail Logo" class="header-logo-vretail">
+        </h1>
         
         <div class="main-grid">
             <div class="column">
@@ -182,6 +161,9 @@
                     <img id="modelPreview" class="preview-img">
                     <span id="modelPlaceholder">Selecione a foto da pessoa</span>
                 </div>
+
+                <span class="label-tech">Análise de Biometria (IA)</span>
+                <textarea id="validationFeedback" readonly placeholder="Aguardando upload para análise técnica..."></textarea>
                 
                 <span class="label-tech">Medidas Reais (cm)</span>
                 <div class="measurements-grid">
@@ -201,6 +183,9 @@
                     <img id="dressPreview" class="preview-img">
                     <span id="dressPlaceholder">Selecione a foto da roupa</span>
                 </div>
+
+                <span class="label-tech">Análise de Produto (IA)</span>
+                <textarea id="dressValidationFeedback" readonly placeholder="Aguardando foto do produto..."></textarea>                
                 
                 <span class="label-tech">Medidas do Produto</span>
                 <div class="measurements-grid">
@@ -230,28 +215,27 @@
             </div>
 
             <div class="column">
-                <h2>3. Parâmetros da Provador</h2>
+                <h2>3. Parâmetros do Provador</h2>
                 
                 <span class="label-tech">Prioridade de Processamento</span>
                 <select id="priority">
                     <option value="quality">QUALIDADE (Auditoria em 3 Ciclos)</option>
                     <option value="performance">PERFORMANCE (Geração Direta)</option>
                 </select>
-                <textarea id="userPrompt" placeholder="Instruções extras..."></textarea>
-                <textarea id="altPrompt" placeholder="Prompt técnico alternativo..."></textarea>
-                <button id="tryOnBtn">EXECUTAR VIZZU PRO</button>                                       
+                
+                <span class="label-tech">Instruções Extras</span>
+                <textarea id="userPrompt" placeholder="Ex: Ajustar caimento nos ombros..."></textarea>
+                
+                <span class="label-tech">Prompt Técnico (Override)</span>
+                <textarea id="altPrompt" placeholder="Customizar prompt da engine..."></textarea>
+                
+                <button id="tryOnBtn">EXECUTAR VIZZU PRO</button>                                        
             </div>            
 
             <div class="column">
                 <h2>4. Render Engine</h2>
                 
-                <span class="label-tech">Prioridade de Processamento</span>
-                <select id="priority">
-                    <option value="quality">QUALIDADE (Auditoria em 3 Ciclos)</option>
-                    <option value="performance">PERFORMANCE (Geração Direta)</option>
-                </select>
-
-                <div class="preview-box-container" id="resultPreviewBox" style="border-style: solid; border-color: #f0f0f0; margin-top: 15px;">
+                <div class="preview-box-container" id="resultPreviewBox" style="border-style: solid; border-color: #f0f0f0;">
                     <img id="resultImage" class="preview-img">
                     <span id="placeholder">Aguardando comando...</span>
                 </div>
@@ -262,7 +246,7 @@
 
                 <div id="feedbackArea" class="feedback-area">
                     <span class="label-tech">Relatório de Auditoria</span>
-                    <textarea id="feedbackText" readonly style="font-size: 11px; background: transparent; border: none;"></textarea>
+                    <textarea id="feedbackText" readonly style="font-size: 11px; background: transparent; border: none; min-height: 80px;"></textarea>
                 </div>
             </div>
         </div>
