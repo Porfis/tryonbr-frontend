@@ -1,4 +1,8 @@
-const API_URL = 'http://localhost:3000'; // Verifique se seu server roda na 3000
+const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1'
+    ? 'http://localhost:3000' 
+    : 'https://tryonbr-backend.onrender.com'; // <--- Coloque sua URL do Render aqui
+
+// const API_URL = 'http://localhost:3000';     
 
 // Elementos
 const modelInput = document.getElementById('modelImage');
